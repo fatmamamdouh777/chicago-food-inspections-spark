@@ -1,0 +1,9 @@
+run_ts,rule,severity,failed_rows,total_rows,pass_rate_pct
+2026-12-17T17:05:46,inspection_id_not_null,critical,0,320014,100.0
+2026-12-17T17:05:46,inspection_date_valid,critical,0,320014,100.0
+2026-12-17T17:05:46,result_valid,critical,0,320014,100.0
+2026-12-17T17:05:46,dba_name_not_null,critical,0,320014,100.0
+2026-12-17T17:05:46,risk_known,warning,88,320014,99.973
+2026-12-17T17:05:46,zip_5_digits,warning,43,320014,99.987
+2026-12-17T17:05:46,state_is_il,warning,101,320014,99.968
+2026-12-17T17:05:46,coords_in_chicago,warning,1069,320014,99.666

@@ -1,0 +1,7 @@
+optimisation,variant,best_s,mean_s
+partition pruning,unpartitioned,0.117,0.175
+partition pruning,partitioned by year,0.129,0.139
+caching,no cache (4 actions),7.431,7.431
+caching,cached (4 actions),1.07,1.07
+broadcast join,sort-merge join,2.231,2.356
+broadcast join,broadcast hash join,1.036,1.314

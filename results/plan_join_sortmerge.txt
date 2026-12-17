@@ -1,0 +1,94 @@
+== Physical Plan ==
+* HashAggregate (16)
++- Exchange (15)
+   +- * HashAggregate (14)
+      +- * Project (13)
+         +- * SortMergeJoin Inner (12)
+            :- * Sort (6)
+            :  +- Exchange (5)
+            :     +- * Project (4)
+            :        +- * Filter (3)
+            :           +- * ColumnarToRow (2)
+            :              +- Scan parquet  (1)
+            +- * Sort (11)
+               +- Exchange (10)
+                  +- * Project (9)
+                     +- * Filter (8)
+                        +- * Scan ExistingRDD (7)
+
+
+(1) Scan parquet 
+Output [2]: [risk_level#16154, inspection_year#16152]
+Batched: true
+Location: PreparedDeltaFileIndex [file:/content/project_data/lake/silver_violations]
+PushedFilters: [IsNotNull(risk_level)]
+ReadSchema: struct<risk_level:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [risk_level#16154, inspection_year#16152]
+
+(3) Filter [codegen id : 1]
+Input [2]: [risk_level#16154, inspection_year#16152]
+Condition : isnotnull(risk_level#16154)
+
+(4) Project [codegen id : 1]
+Output [1]: [risk_level#16154]
+Input [2]: [risk_level#16154, inspection_year#16152]
+
+(5) Exchange
+Input [1]: [risk_level#16154]
+Arguments: hashpartitioning(risk_level#16154, 8), ENSURE_REQUIREMENTS, [plan_id=21200]
+
+(6) Sort [codegen id : 2]
+Input [1]: [risk_level#16154]
+Arguments: [risk_level#16154 ASC NULLS FIRST], false, 0
+
+(7) Scan ExistingRDD [codegen id : 3]
+Output [3]: [risk_level#58047, risk_rank#58048L, risk_desc#58049]
+Arguments: [risk_level#58047, risk_rank#58048L, risk_desc#58049], MapPartitionsRDD[2647] at applySchemaToPythonRDD at NativeMethodAccessorImpl.java:0, ExistingRDD, UnknownPartitioning(0)
+
+(8) Filter [codegen id : 3]
+Input [3]: [risk_level#58047, risk_rank#58048L, risk_desc#58049]
+Condition : isnotnull(risk_level#58047)
+
+(9) Project [codegen id : 3]
+Output [2]: [risk_level#58047, risk_desc#58049]
+Input [3]: [risk_level#58047, risk_rank#58048L, risk_desc#58049]
+
+(10) Exchange
+Input [2]: [risk_level#58047, risk_desc#58049]
+Arguments: hashpartitioning(risk_level#58047, 8), ENSURE_REQUIREMENTS, [plan_id=21206]
+
+(11) Sort [codegen id : 4]
+Input [2]: [risk_level#58047, risk_desc#58049]
+Arguments: [risk_level#58047 ASC NULLS FIRST], false, 0
+
+(12) SortMergeJoin [codegen id : 5]
+Left keys [1]: [risk_level#16154]
+Right keys [1]: [risk_level#58047]
+Join type: Inner
+Join condition: None
+
+(13) Project [codegen id : 5]
+Output [1]: [risk_desc#58049]
+Input [3]: [risk_level#16154, risk_level#58047, risk_desc#58049]
+
+(14) HashAggregate [codegen id : 5]
+Input [1]: [risk_desc#58049]
+Keys [1]: [risk_desc#58049]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#58487L]
+Results [2]: [risk_desc#58049, count#58488L]
+
+(15) Exchange
+Input [2]: [risk_desc#58049, count#58488L]
+Arguments: hashpartitioning(risk_desc#58049, 8), ENSURE_REQUIREMENTS, [plan_id=21215]
+
+(16) HashAggregate [codegen id : 6]
+Input [2]: [risk_desc#58049, count#58488L]
+Keys [1]: [risk_desc#58049]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#58406L]
+Results [2]: [risk_desc#58049, count(1)#58406L AS violations#58407L]
+
+

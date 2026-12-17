@@ -1,0 +1,70 @@
+{
+  "download_date": "2026-12-17",
+  "csv_bytes": 358230172,
+  "raw_rows": 320014,
+  "date_range": [
+    "2010-01-04",
+    "2026-12-16"
+  ],
+  "bronze_rows": 320014,
+  "duplicates_removed": 0,
+  "silver_rows": 320014,
+  "quarantine_rows": 0,
+  "violation_rows": 1034647,
+  "kpis": {
+    "KPI1 Overall fail rate (%)": 22.43,
+    "KPI2 Compliance rate: Pass + Pass w/ Conditions (%)": 77.57,
+    "KPI3 Avg violations per conclusive inspection": 3.75,
+    "KPI4 Fail rate High risk (%)": 21.84,
+    "KPI4 Fail rate Low risk (%)": 29.03,
+    "KPI5 Repeat-failure rate: establishments with \u22652 fails among those that failed (%)": 50.89,
+    "KPI6 Re-inspection pass rate (%)": 90.23,
+    "Conclusive inspections": 274631
+  },
+  "incremental": {
+    "runs": [
+      {
+        "batch_id": "B1",
+        "start": "2010-01-01",
+        "end": "2016-12-31",
+        "run_ts": "2026-12-17T17:11:58",
+        "source_rows": 141897,
+        "inserted": 141897,
+        "updated": 0,
+        "table_rows_after": 141897
+      },
+      {
+        "batch_id": "B2",
+        "start": "2017-01-01",
+        "end": "2020-12-31",
+        "run_ts": "2026-12-17T17:12:24",
+        "source_rows": 72953,
+        "inserted": 72953,
+        "updated": 0,
+        "table_rows_after": 214850
+      },
+      {
+        "batch_id": "B3",
+        "start": "2021-01-01",
+        "end": "2099-12-31",
+        "run_ts": "2026-12-17T17:12:56",
+        "source_rows": 105164,
+        "inserted": 105164,
+        "updated": 0,
+        "table_rows_after": 320014
+      },
+      {
+        "batch_id": "B2",
+        "start": "2017-01-01",
+        "end": "2020-12-31",
+        "run_ts": "2026-12-17T17:13:27",
+        "source_rows": 72953,
+        "inserted": 0,
+        "updated": 0,
+        "table_rows_after": 320014
+      }
+    ],
+    "duplicate_ids_after_rerun": 0,
+    "naive_append_duplicates": 72953
+  }
+}

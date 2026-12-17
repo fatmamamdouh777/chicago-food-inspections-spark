@@ -1,0 +1,12 @@
+root
+ |-- inspection_id: integer (nullable = true)
+ |-- inspection_date: date (nullable = true)
+ |-- inspection_year: integer (nullable = true)
+ |-- result: string (nullable = true)
+ |-- risk_level: string (nullable = true)
+ |-- facility_type: string (nullable = true)
+ |-- pos: integer (nullable = true)
+ |-- violation_number: integer (nullable = true)
+ |-- violation_desc: string (nullable = true)
+ |-- comments: string (nullable = true)
+ |-- code_scheme: string (nullable = true)

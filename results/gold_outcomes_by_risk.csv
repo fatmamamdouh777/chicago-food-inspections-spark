@@ -1,0 +1,6 @@
+risk_level,inspections,n_pass,n_fail,n_pass_cond,fail_rate_pct,avg_violations
+All,6,1,5,0,83.33,0.0
+High,208973,126511,45649,36813,21.84,3.92
+Low,17812,10543,5170,2099,29.03,2.63
+Medium,47804,28636,10759,8409,22.51,3.44
+Unknown,36,14,22,0,61.11,0.19

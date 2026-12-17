@@ -1,0 +1,13 @@
+inspection_type,inspections,n_pass,n_fail,n_pass_cond,fail_rate_pct,avg_violations
+Canvass,133529,75997,30225,27307,22.64,4.27
+License,37595,20944,12740,3911,33.89,2.89
+Canvass Re-inspection,35180,27862,3087,4231,8.77,2.68
+Complaint,28724,12097,10121,6506,35.24,5.51
+License Re-inspection,12840,10098,1385,1357,10.79,1.51
+Complaint Re-inspection,12660,9635,1460,1565,11.53,3.03
+Short Form Complaint,9298,6470,1255,1573,13.5,2.76
+Suspected Food Poisoning,1014,436,265,313,26.13,5.24
+Consultation,663,426,113,124,17.04,2.48
+Tag Removal,603,406,27,170,4.48,3.47
+License-task Force,602,236,366,0,60.8,2.72
+Recent Inspection,519,258,60,201,11.56,3.23

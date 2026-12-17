@@ -1,0 +1,18 @@
+facility_type,inspections,n_pass,n_fail,n_pass_cond,fail_rate_pct,avg_violations
+Restaurant,186633,110570,40504,35559,21.7,3.98
+Grocery Store,33043,18929,8625,5489,26.1,3.98
+School,19356,13228,4325,1803,22.34,2.82
+Children's Services Facility,7479,5190,1356,933,18.13,2.37
+Bakery,3952,2347,972,633,24.6,4.29
+Daycare Above And Under 2 Years,3899,2699,778,422,19.95,2.79
+Daycare (2 - 6 Years),2847,1987,636,224,22.34,2.53
+Long Term Care,2322,1343,574,405,24.72,4.03
+Catering,1573,1033,293,247,18.63,3.31
+Mobile Food Preparer,1201,725,334,142,27.81,2.12
+Liquor,1178,623,433,122,36.76,2.63
+Hospital,953,654,156,143,16.37,2.72
+Mobile Food Dispenser,884,580,265,39,29.98,0.98
+Golden Diner,848,589,155,104,18.28,2.08
+Unknown,744,307,394,43,52.96,0.88
+Wholesale,544,332,200,12,36.76,2.73
+Daycare Combo 1586,520,336,137,47,26.35,2.66

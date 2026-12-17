@@ -1,0 +1,7 @@
+query,format,best_s,mean_s
+Q1 outcome distribution,CSV,1.861,2.783
+Q1 outcome distribution,Parquet (snappy),0.748,0.839
+Q2 fail rate by risk (2025),CSV,2.329,2.901
+Q2 fail rate by risk (2025),Parquet (snappy),0.26,0.354
+Q3 top facility types by fails,CSV,1.886,1.944
+Q3 top facility types by fails,Parquet (snappy),0.427,0.62

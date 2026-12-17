@@ -1,0 +1,9 @@
+KPI,value
+KPI1 Overall fail rate (%),22.43
+KPI2 Compliance rate: Pass + Pass w/ Conditions (%),77.57
+KPI3 Avg violations per conclusive inspection,3.75
+KPI4 Fail rate High risk (%),21.84
+KPI4 Fail rate Low risk (%),29.03
+KPI5 Repeat-failure rate: establishments with ≥2 fails among those that failed (%),50.89
+KPI6 Re-inspection pass rate (%),90.23
+Conclusive inspections,274631.0

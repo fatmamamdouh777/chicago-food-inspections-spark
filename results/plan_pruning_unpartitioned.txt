@@ -1,0 +1,48 @@
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- HashAggregate (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Project (3)
+            +- Filter (2)
+               +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [facility_type#56352, results#56360, inspection_year#56366]
+Batched: true
+Location: InMemoryFileIndex [file:/content/project_data/parquet/inspections_unpartitioned]
+PushedFilters: [IsNotNull(inspection_year), EqualTo(inspection_year,2025)]
+ReadSchema: struct<facility_type:string,results:string,inspection_year:int>
+
+(2) Filter
+Input [3]: [facility_type#56352, results#56360, inspection_year#56366]
+Condition : (isnotnull(inspection_year#56366) AND (inspection_year#56366 = 2025))
+
+(3) Project
+Output [2]: [facility_type#56352, results#56360]
+Input [3]: [facility_type#56352, results#56360, inspection_year#56366]
+
+(4) HashAggregate
+Input [2]: [facility_type#56352, results#56360]
+Keys [1]: [facility_type#56352]
+Functions [1]: [partial_avg(cast((results#56360 = Fail) as int))]
+Aggregate Attributes [2]: [sum#56597, count#56598L]
+Results [3]: [facility_type#56352, sum#56599, count#56600L]
+
+(5) Exchange
+Input [3]: [facility_type#56352, sum#56599, count#56600L]
+Arguments: hashpartitioning(facility_type#56352, 8), ENSURE_REQUIREMENTS, [plan_id=20155]
+
+(6) HashAggregate
+Input [3]: [facility_type#56352, sum#56599, count#56600L]
+Keys [1]: [facility_type#56352]
+Functions [1]: [avg(cast((results#56360 = Fail) as int))]
+Aggregate Attributes [1]: [avg(cast((results#56360 = Fail) as int))#56593]
+Results [2]: [facility_type#56352, avg(cast((results#56360 = Fail) as int))#56593 AS fail_rate#56594]
+
+(7) AdaptiveSparkPlan
+Output [2]: [facility_type#56352, fail_rate#56594]
+Arguments: isFinalPlan=false
+
+

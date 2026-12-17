@@ -1,0 +1,65 @@
+== Physical Plan ==
+AdaptiveSparkPlan (10)
++- HashAggregate (9)
+   +- Exchange (8)
+      +- HashAggregate (7)
+         +- InMemoryTableScan (1)
+               +- InMemoryRelation (2)
+                     +- * Project (6)
+                        +- * Filter (5)
+                           +- * ColumnarToRow (4)
+                              +- Scan parquet  (3)
+
+
+(1) InMemoryTableScan
+Output [1]: [risk_level#13480]
+Arguments: [risk_level#13480]
+
+(2) InMemoryRelation
+Arguments: [facility_type#13479, risk_level#13480, zip#13484, inspection_year#13486, result#13488, violation_count#13489], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@798a3cc9,StorageLevel(disk, memory, deserialized, 1 replicas),*(1) Project [facility_type#13479, risk_level#13480, zip#13484, inspection_year#13486, result#13488, violation_count#13489]
++- *(1) Filter result#13488 IN (Pass,Fail,Pass with Conditions)
+   +- *(1) ColumnarToRow
+      +- FileScan parquet [facility_type#13479,risk_level#13480,zip#13484,result#13488,violation_count#13489,inspection_year#13486] Batched: true, DataFilters: [result#13488 IN (Pass,Fail,Pass with Conditions)], Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[file:/content/project_data/lake/silver_inspections], PartitionFilters: [], PushedFilters: [In(result, [Fail,Pass,Pass with Conditions])], ReadSchema: struct<facility_type:string,risk_level:string,zip:string,result:string,violation_count:int>
+,None)
+
+(3) Scan parquet 
+Output [6]: [facility_type#13479, risk_level#13480, zip#13484, result#13488, violation_count#13489, inspection_year#13486]
+Batched: true
+Location: PreparedDeltaFileIndex [file:/content/project_data/lake/silver_inspections]
+PushedFilters: [In(result, [Fail,Pass,Pass with Conditions])]
+ReadSchema: struct<facility_type:string,risk_level:string,zip:string,result:string,violation_count:int>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [6]: [facility_type#13479, risk_level#13480, zip#13484, result#13488, violation_count#13489, inspection_year#13486]
+
+(5) Filter [codegen id : 1]
+Input [6]: [facility_type#13479, risk_level#13480, zip#13484, result#13488, violation_count#13489, inspection_year#13486]
+Condition : result#13488 IN (Pass,Fail,Pass with Conditions)
+
+(6) Project [codegen id : 1]
+Output [6]: [facility_type#13479, risk_level#13480, zip#13484, inspection_year#13486, result#13488, violation_count#13489]
+Input [6]: [facility_type#13479, risk_level#13480, zip#13484, result#13488, violation_count#13489, inspection_year#13486]
+
+(7) HashAggregate
+Input [1]: [risk_level#13480]
+Keys [1]: [risk_level#13480]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#58045L]
+Results [2]: [risk_level#13480, count#58046L]
+
+(8) Exchange
+Input [2]: [risk_level#13480, count#58046L]
+Arguments: hashpartitioning(risk_level#13480, 8), ENSURE_REQUIREMENTS, [plan_id=20742]
+
+(9) HashAggregate
+Input [2]: [risk_level#13480, count#58046L]
+Keys [1]: [risk_level#13480]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#57951L]
+Results [2]: [risk_level#13480, count(1)#57951L AS count#57952L]
+
+(10) AdaptiveSparkPlan
+Output [2]: [risk_level#13480, count#57952L]
+Arguments: isFinalPlan=false
+
+

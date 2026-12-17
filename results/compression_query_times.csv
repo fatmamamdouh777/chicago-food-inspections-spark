@@ -1,0 +1,7 @@
+compression,query,best_s,mean_s
+snappy,Q1 outcome distribution,0.318,0.348
+snappy,Q2 fail rate by risk (2025),0.256,0.27
+gzip,Q1 outcome distribution,0.291,0.325
+gzip,Q2 fail rate by risk (2025),0.227,0.269
+zstd,Q1 outcome distribution,0.261,0.283
+zstd,Q2 fail rate by risk (2025),0.201,0.203

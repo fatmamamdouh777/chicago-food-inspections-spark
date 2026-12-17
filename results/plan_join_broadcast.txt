@@ -1,0 +1,79 @@
+== Physical Plan ==
+* HashAggregate (13)
++- Exchange (12)
+   +- * HashAggregate (11)
+      +- * Project (10)
+         +- * BroadcastHashJoin Inner BuildRight (9)
+            :- * Project (4)
+            :  +- * Filter (3)
+            :     +- * ColumnarToRow (2)
+            :        +- Scan parquet  (1)
+            +- BroadcastExchange (8)
+               +- * Project (7)
+                  +- * Filter (6)
+                     +- * Scan ExistingRDD (5)
+
+
+(1) Scan parquet 
+Output [2]: [risk_level#16154, inspection_year#16152]
+Batched: true
+Location: PreparedDeltaFileIndex [file:/content/project_data/lake/silver_violations]
+PushedFilters: [IsNotNull(risk_level)]
+ReadSchema: struct<risk_level:string>
+
+(2) ColumnarToRow [codegen id : 2]
+Input [2]: [risk_level#16154, inspection_year#16152]
+
+(3) Filter [codegen id : 2]
+Input [2]: [risk_level#16154, inspection_year#16152]
+Condition : isnotnull(risk_level#16154)
+
+(4) Project [codegen id : 2]
+Output [1]: [risk_level#16154]
+Input [2]: [risk_level#16154, inspection_year#16152]
+
+(5) Scan ExistingRDD [codegen id : 1]
+Output [3]: [risk_level#58047, risk_rank#58048L, risk_desc#58049]
+Arguments: [risk_level#58047, risk_rank#58048L, risk_desc#58049], MapPartitionsRDD[2647] at applySchemaToPythonRDD at NativeMethodAccessorImpl.java:0, ExistingRDD, UnknownPartitioning(0)
+
+(6) Filter [codegen id : 1]
+Input [3]: [risk_level#58047, risk_rank#58048L, risk_desc#58049]
+Condition : isnotnull(risk_level#58047)
+
+(7) Project [codegen id : 1]
+Output [2]: [risk_level#58047, risk_desc#58049]
+Input [3]: [risk_level#58047, risk_rank#58048L, risk_desc#58049]
+
+(8) BroadcastExchange
+Input [2]: [risk_level#58047, risk_desc#58049]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=21622]
+
+(9) BroadcastHashJoin [codegen id : 2]
+Left keys [1]: [risk_level#16154]
+Right keys [1]: [risk_level#58047]
+Join type: Inner
+Join condition: None
+
+(10) Project [codegen id : 2]
+Output [1]: [risk_desc#58049]
+Input [3]: [risk_level#16154, risk_level#58047, risk_desc#58049]
+
+(11) HashAggregate [codegen id : 2]
+Input [1]: [risk_desc#58049]
+Keys [1]: [risk_desc#58049]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#58923L]
+Results [2]: [risk_desc#58049, count#58924L]
+
+(12) Exchange
+Input [2]: [risk_desc#58049, count#58924L]
+Arguments: hashpartitioning(risk_desc#58049, 8), ENSURE_REQUIREMENTS, [plan_id=21628]
+
+(13) HashAggregate [codegen id : 3]
+Input [2]: [risk_desc#58049, count#58924L]
+Keys [1]: [risk_desc#58049]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#58842L]
+Results [2]: [risk_desc#58049, count(1)#58842L AS violations#58843L]
+
+
